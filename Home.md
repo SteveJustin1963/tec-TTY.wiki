@@ -124,3 +124,74 @@ In speech recognition, the HMM is used to model the sequence of phonemes in the 
 
 It's worth noting that HMMs are powerful models that can be used in a wide range of applications, such as speech recognition, natural language processing, and bioinformatics, and they have been improved and adapted over the years with different techniques like Gaussian Mixture Models (GMMs) and Deep Learning techniques.
 
+## The Goertzel algorithm in radar systems 
+is used to detect specific frequencies in the radar signal that correspond to targets of interest. The Goertzel algorithm is a powerful tool for radar systems. It is used for target detection and for angle of arrival estimation. The Goertzel algorithm is based on the discrete Fourier transform (DFT) and is a computationally efficient way to calculate the DFT of a given signal. It is especially useful in the presence of a noisy environment where the traditional FFT algorithm is not applicable. For example, consider a signal consisting of 8 samples, with the following values:
+
+[1, 2, 3, 4, 5, 6, 7, 8]
+
+To calculate the DFT of this signal using the Goertzel algorithm, the signal must first be divided into frames. For this example, we will use two frames, each consisting of 4 samples. The first frame is [1, 2, 3, 4], and the second frame is [5, 6, 7, 8].
+
+The DFT of the first frame can be calculated by summing the products of the samples with a complex exponential at the corresponding frequency, and subtracting that sum from the product of the samples with the complex exponential at the corresponding frequency. The complex exponential is given by e^{-2\pi*f*n/N}, where f is the frequency, n is the sample index, and N is the number of samples.
+
+For the first frame, the complex exponential at frequency 0 is e^{-2\pi*0*n/4} = 1. Therefore, the real part of the DFT at frequency 0 is 1*1 + 2*1 + 3*1 + 4*1 = 10, and the imaginary part is 0.
+
+The complex exponential at frequency 1 is e^{-2\pi*1*n/4} = e^{-\pi/2} = 0.707. Therefore, the real part of the DFT at frequency 1 is 1*0.707 + 2*0.707 + 3*0.707 + 4*0.707 = 8.83, and the imaginary part is 0.
+
+The DFT of the second frame can be calculated in a similar way. For the second frame, the complex exponential at frequency 0 is e^{-2\pi*0*n/4} = 1. Therefore, the real part of the DFT at frequency 0 is 5*1 + 6*1 + 7*1 + 8*1 = 26, and the imaginary part is 0.
+
+The complex exponential at frequency 1 is e^{-2\pi*1*n/4} = e^{-\pi/2} = 0.707. Therefore, the real part of the DFT at frequency 1 is 5*0.707 + 6*0.707 + 7*0.707 + 8*0.707 = 24.26, and the imaginary part is 0.
+
+The DFT of the signal can then be calculated by summing the DFTs of the two frames. Therefore, the real part of the DFT of the signal at frequency 0 is 10 + 26 = 36, and the imaginary part is 0. The real part of the DFT of the signal at frequency 1 is 8.83 + 24.26 = 33.09, and the imaginary part is 0.
+
+
+
+
+
+The Goertzel algorithm is a digital signal processing technique that is used to detect the presence of a target in a radar system. It works by analyzing the frequency components of the input radar signal and looking for specific components that indicate the presence of a target. The algorithm is implemented as a two-stage filter, with the first stage being a second-order IIR filter, and the second being a FIR filter. The parameter omega_0 is used to specify the frequency to be analyzed, and the filter is sensitive to the phase of the target's reflection. The Goertzel algorithm is often used in combination with other advanced techniques, such as matched filtering, CFAR detection and adaptive filtering, to improve the accuracy and robustness of the detection.
+
+The Goertzel algorithm can be used to detect the presence of a target in a radar system by looking for a specific frequency component in the signal. It can also be used to estimate the angle of arrival of a target by looking at the frequency components of the signal in different directions. It is an important part of radar systems and is used in many applications. The algorithm is implemented as a digital filter that operates on an input sequence of radar samples, and it is a two-stage filter with a parameter, omega_0, which gives the frequency to be analyzed, normalized to radians per sample. 
+
+The first stage of the Goertzel filter is a second-order IIR filter that calculates an intermediate sequence, s[n], using the following equation:
+```
+s[n] = x[n] + 2 * cos(omega_0) * s[n-1] - s[n-2]
+```
+The second stage applies a FIR filter to the intermediate sequence, s[n], producing the output sequence, y[n], using the following equation:
+```
+y[n] = s[n] - e^(-j * omega_0) * s[n-1]
+```
+The Goertzel algorithm is sensitive to the phase of the target's reflection, meaning that the phase of the reflection needs to be known in advance. Also, the Goertzel algorithm assumes that the radar signal is stationary during the time the algorithm is applied. Other advanced techniques like matched filtering, constant false-alarm rate (CFAR) detection and adaptive filtering are also used in modern radar systems to improve the accuracy and robustness of the detection.
+
+
+To illustrate the Goertzel algorithm, let's assume we have a radar system with an input signal x[n] that is composed of two frequency components: one at ω_1 = 0.2π rad/sample and one at ω_2 = 0.3π rad/sample. We want to detect the presence of the target corresponding to ω_1. The first stage of the filter is the IIR filter, which computes the intermediate sequence, s[n], using the following equation:
+```
+s[n] = x[n] + 2 * cos(omega_1) * s[n-1] - s[n-2]
+```
+Next, the FIR filter is applied to the intermediate sequence, producing the output sequence, y[n], using the equation:
+```
+y[n] = s[n] - e^(-j * omega_1) * s[n-1]
+```
+If we assume that the signal is stationary during the time the algorithm is applied, then the output of the filter will be proportional to the magnitude of the frequency component at ω_1. We can then compare the output to a threshold to determine if a target is present in the signal or not.
+
+ 
+
+
+
+To illustrate the Goertzel algorithm, let's assume we have a radar system with an input signal x[n] composed of two frequency components: one at ω_1 = 0.2π rad/sample and one at ω_2 = 0.3π rad/sample. We want to detect the presence of the target corresponding to ω_1. 
+
+First, we need to compute the intermediate sequence, s[n], using the IIR filter:
+```
+s[0] = x[0] 
+s[1] = x[1] + 2 * cos(omega_1) * s[0] 
+s[2] = x[2] + 2 * cos(omega_1) * s[1] - s[0] 
+s[3] = x[3] + 2 * cos(omega_1) * s[2] - s[1] 
+```
+Next, we can compute the output of the FIR filter, y[n], using the equation:
+```
+y[0] = s[0] - e^(-j * omega_1) * s[-1] = x[0] - 0 
+y[1] = s[1] - e^(-j * omega_1) * s[0] = x[1] - e^(-j * omega_1) * x[0] 
+y[2] = s[2] - e^(-j * omega_1) * s[1] = x[2] - e^(-j * omega_1) * x[1] 
+y[3] = s[3] - e^(-j * omega_1) * s[2] = x[3] - e^(-j * omega_1) * x[2] 
+```
+Finally, we can compare the output of the filter, y[n], to a threshold to determine if a target is present in the signal or not.
+
+
