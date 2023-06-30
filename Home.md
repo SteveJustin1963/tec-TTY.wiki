@@ -194,4 +194,19 @@ y[3] = s[3] - e^(-j * omega_1) * s[2] = x[3] - e^(-j * omega_1) * x[2]
 ```
 Finally, we can compare the output of the filter, y[n], to a threshold to determine if a target is present in the signal or not.
 
+## Increment
+
+
+
+## Ref
+- https://www.facebook.com/Save-RTTY-656918007735267/
+- https://en.wikipedia.org/wiki/Radioteletype
+- https://en.wikipedia.org/wiki/TTY
+- https://en.wikipedia.org/wiki/Telex
+- https://hackaday.com/tag/tty/, https://www.youtube.com/watch?v=OYJti8dJMV4
+- https://en.wikipedia.org/wiki/MegaHAL
+- https://en.wikipedia.org/wiki/Hidden_Markov_model
+- 
+
+
 
